@@ -354,7 +354,7 @@ set(qwt_PUBLIC_HEADERS
 
 target_include_directories(Qwt PUBLIC
     $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}>
-    $<BUILD_INTERFACE:${CMAKE_SOURCE_DIR}/classincludes>
+    $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/../classincludes>
     $<INSTALL_INTERFACE:include/qwt>  # <prefix>/include/mylib
 )
 
