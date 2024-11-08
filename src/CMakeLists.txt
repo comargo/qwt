@@ -99,6 +99,7 @@ set(qwt_HEADERS
     qwt_widget_overlay.h
 )
 
+set(BUILD_SHARED_LIBS ${QwtDll})
 add_library(Qwt ${qwt_SOURCES} ${qwt_HEADERS})
 
 target_link_libraries(Qwt PUBLIC
@@ -305,8 +306,10 @@ else()
     target_compile_definitions(Qwt PUBLIC QWT_NO_SVG)
 endif()
 
-if(BUILD_SHARED_LIBS)
+if(QwtDll)
     target_compile_definitions(Qwt PUBLIC QWT_DLL QWT_MAKEDLL)
+else()
+    
 endif()
 
 if(QwtWidgets)

@@ -11,7 +11,7 @@ option(QwtPlot "Build QwtPlot" On)
 option(QwtOpenGL "Use OpenGL canvas" On)
 option(QwtPolar "Build QwtPolar" On)
 option(QwtWidgets "Build QwtWidgets" On)
-option(BUILD_SHARED_LIBS "Build using shared libraries" On)
+option(QwtDll "Build using shared libraries" ${BUILD_SHARED_LIBS})
 
 include(GNUInstallDirs)
 set(QWT_INCLUDE_INSTALL_DIR ${CMAKE_INSTALL_INCLUDEDIR}/qwt)
