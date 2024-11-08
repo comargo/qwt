@@ -1,0 +1,205 @@
+﻿cmake_minimum_required(VERSION 3.16)
+
+set(classincludes_HEADERS
+    QwtAbstractScaleDraw
+    QwtAlphaColorMap
+    QwtAxis
+    QwtAxisId
+    QwtBezier
+    QwtClipper
+    QwtColorMap
+    QwtColumnRect
+    QwtColumnSymbol
+    QwtDate
+    QwtDateScaleDraw
+    QwtDateScaleEngine
+    QwtDynGridLayout
+    QwtGlobal
+    QwtGraphic
+    QwtHueColorMap
+    QwtInterval
+    QwtIntervalSymbol
+    QwtLinearColorMap
+    QwtLinearScaleEngine
+    QwtLogScaleEngine
+    QwtLogTransform
+    QwtMagnifier
+    QwtMath
+    QwtNullPaintDevice
+    QwtNullTransform
+    QwtPainter
+    QwtPainterCommand
+    QwtPanner
+    QwtPicker
+    QwtPickerClickPointMachine
+    QwtPickerClickRectMachine
+    QwtPickerDragLineMachine
+    QwtPickerDragPointMachine
+    QwtPickerDragRectMachine
+    QwtPickerMachine
+    QwtPickerPolygonMachine
+    QwtPickerTrackerMachine
+    QwtPixelMatrix
+    QwtPlainTextEngine
+    QwtPoint3D
+    QwtPointPolar
+    QwtPowerTransform
+    QwtRichTextEngine
+    QwtRoundScaleDraw
+    QwtSaturationValueColorMap
+    QwtScaleArithmetic
+    QwtScaleDiv
+    QwtScaleDraw
+    QwtScaleEngine
+    QwtScaleMap
+    QwtSimpleCompassRose
+    QwtSplineBasis
+    QwtSpline
+    QwtSplineC1
+    QwtSplineC2
+    QwtSplineCubic
+    QwtSplineG1
+    QwtSplineInterpolating
+    QwtSplineLocal
+    QwtSplineParameter
+    QwtSplineParametrization
+    QwtSplinePleasing
+    QwtSplinePolynomial
+    QwtSymbol
+    QwtSystemClock
+    QwtText
+    QwtTextEngine
+    QwtTextLabel
+    QwtTransform
+    QwtWidgetOverlay
+)
+
+if(QwtPlot)
+    list(APPEND classincludes_HEADERS
+        QwtAbstractLegend
+        QwtCurveFitter
+        QwtEventPattern
+        QwtIntervalSample
+        QwtLegend
+        QwtLegendData
+        QwtLegendLabel
+        QwtPointMapper
+        QwtMatrixRasterData
+        QwtOHLCSample
+        QwtPlot
+        QwtPlotAbstractBarChart
+        QwtPlotAbstractCanvas
+        QwtPlotBarChart
+        QwtPlotCanvas
+        QwtPlotCurve
+        QwtPlotDict
+        QwtPlotDirectPainter
+        QwtPlotGraphicItem
+        QwtPlotGrid
+        QwtPlotHistogram
+        QwtPlotIntervalCurve
+        QwtPlotItem
+        QwtPlotLayout
+        QwtPlotLegendItem
+        QwtPlotMagnifier
+        QwtPlotMarker
+        QwtPlotMultiBarChart
+        QwtPlotPanner
+        QwtPlotPicker
+        QwtPlotRasterItem
+        QwtPlotRenderer
+        QwtPlotRescaler
+        QwtPlotScaleItem
+        QwtPlotSeriesItem
+        QwtPlotShapeItem
+        QwtPlotSpectroCurve
+        QwtPlotSpectrogram
+        QwtPlotTextLabel
+        QwtPlotTradingCurve
+        QwtPlotVectorField
+        QwtPlotZoneItem
+        QwtPlotZoomer
+        QwtScaleWidget
+        QwtRasterData
+        QwtSeriesData
+        QwtSetSample
+        QwtSamplingThread
+        QwtSplineCurveFitter
+        QwtWeedingCurveFitter
+        QwtIntervalSeriesData
+        QwtPoint3DSeriesData
+        QwtPointSeriesData
+        QwtSetSeriesData
+        QwtSyntheticPointData
+        QwtPointArrayData
+        QwtTradingChartData
+        QwtVectorFieldSymbol
+        QwtVectorFieldArrow
+        QwtVectorFieldThinArrow
+        QwtVectorFieldData
+        QwtVectorFieldSample
+        QwtCPointerData
+    )
+
+    if(QwtPolar)
+        list(APPEND classincludes_HEADERS
+            QwtPolarCanvas
+            QwtPolarCurve
+            QwtPolarFitter
+            QwtPolarGrid
+            QwtPolarItem
+            QwtPolarItemDict
+            QwtPolarLayout
+            QwtPolarMagnifier
+            QwtPolarMarker
+            QwtPolarPanner
+            QwtPolarPicker
+            QwtPolarPlot
+            QwtPolarRenderer
+            QwtPolarSpectrogram
+        )
+    endif()
+
+    if(QwtOpenGL)
+        if(QT_VERSION_MAJOR EQUAL 6 OR (QT_VERSION_MAJOR EQUAL 5 AND QT_VERSION_MINOR GREATER 3))
+            list(APPEND classincludes_HEADERS
+                QwtPlotOpenGLCanvas
+            )
+        endif()
+        if(QT_VERSION_MAJOR LESS 6)
+            list(APPEND classincludes_HEADERS
+                QwtPlotGLCanvas
+            )
+        endif()
+    endif()
+
+    if(QwtSvg)
+        list(APPEND classincludes_HEADERS
+            QwtPlotSvgItem
+        )
+    endif()
+endif()
+
+if(QwtWidgets)
+    list(APPEND classincludes_HEADERS
+        QwtAbstractSlider
+        QwtAbstractScale
+        QwtArrowButton
+        QwtAnalogClock
+        QwtCompass
+        QwtCompassMagnetNeedle
+        QwtCompassRose
+        QwtCompassScaleDraw
+        QwtCompassWindArrow
+        QwtCounter
+        QwtDial
+        QwtDialNeedle
+        QwtDialSimpleNeedle
+        QwtKnob
+        QwtSlider
+        QwtThermo
+        QwtWheel
+    )
+endif()
+
+install(FILES ${classincludes_HEADERS} DESTINATION include/qwt)

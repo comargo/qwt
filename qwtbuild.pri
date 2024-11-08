@@ -87,15 +87,6 @@ linux {
 
         # CONFIG           += separate_debug_info
 
-        sanitize_undefined {
-        
-            GCC_VERSION = $$system("$$QMAKE_CXX -dumpversion")
-            equals(GCC_VERSION,4) || contains(GCC_VERSION, 4.* ) {
-
-                CONFIG -= sanitize_undefined
-            }
-        }
-
         c++11 {
             QMAKE_CXXFLAGS *= -Wsuggest-override
         }
@@ -197,20 +188,3 @@ RCC_DIR      = resources
     OBJECTS_DIR       = obj
 }
 
-######################################################################
-# including local settings ( optionally )
-######################################################################
-
-LOCAL_PRI=$$(QWT_LOCAL_PRI)
-
-if ( !isEmpty( LOCAL_PRI ) ) {
-
-    if ( exists( $${LOCAL_PRI} ) ) {
-
-        # When not working with the Qt/Creator it is often more convenient
-        # to include the specific options of your local build, than passing
-        # them all on the command line
-
-        include( $${LOCAL_PRI} )
-    }
-}
