@@ -202,4 +202,6 @@ if(QwtWidgets)
     )
 endif()
 
-install(FILES ${classincludes_HEADERS} DESTINATION include/qwt)
+if(QwtInstall)
+    install(FILES ${classincludes_HEADERS} DESTINATION include/qwt)
+endif(QwtInstall)

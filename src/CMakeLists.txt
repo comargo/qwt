@@ -363,14 +363,17 @@ add_library(Qwt::Qwt ALIAS Qwt)
 set_target_properties(Qwt PROPERTIES
     PUBLIC_HEADER "${qwt_PUBLIC_HEADERS}"
 )
-include(GNUInstallDirs)
-install(TARGETS Qwt EXPORT QwtTargets
-    RUNTIME
-    BUNDLE
-    ARCHIVE
-    LIBRARY
-    PUBLIC_HEADER DESTINATION include/qwt
-)
-install(EXPORT QwtTargets
-    NAMESPACE Qwt::
-    DESTINATION lib/cmake/Qwt)
+
+if(QwtInstall)
+    include(GNUInstallDirs)
+    install(TARGETS Qwt EXPORT QwtTargets
+        RUNTIME
+        BUNDLE
+        ARCHIVE
+        LIBRARY
+        PUBLIC_HEADER DESTINATION include/qwt
+    )
+    install(EXPORT QwtTargets
+        NAMESPACE Qwt::
+        DESTINATION lib/cmake/Qwt)
+endif()
